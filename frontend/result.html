@@ -1,5 +1,5 @@
-
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -10,103 +10,117 @@
 
 <body class="result-page">
 
-     <nav class="nav">
+<nav class="nav">
 
-        <div class="logo">
-            <h2>LAP<span style="color:var(--heading-color);">WORTH</span></h2>
+    <div class="logo">
+        <h2>LAP<span style="color:var(--heading-color);">WORTH</span></h2>
+    </div>
+
+    <div class="links">
+        <a href="index.html">Home</a>
+        <a href="works.html">How it Works</a>
+        <a href="about.html">About</a>
+
+        <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+
+        <a href="predict.html" class="links-btn">Estimate Price</a>
+    </div>
+
+</nav>
+
+<main class="result-container">
+
+    <div class="result-header">
+        <h1>Your Laptop Price Estimate</h1>
+    </div>
+
+    <section class="price-card">
+        <p class="price-label">Estimated Market Price</p>
+        <h2 id="predicted-price">₦850,000</h2>
+    </section>
+
+    <section class="specification-card">
+
+        <div class="specification-heading">
+            <h2>Laptop Specifications</h2>
         </div>
 
-        <div class="links">
-            <a href="index.html">Home</a>
-            <a href="works.html">How it Works</a>
-            <a href="about.html">About</a>
+        <div class="specification-grid">
 
-            <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
-
-            <a href="predict.html" class="links-btn">Estimate Price</a>
-        </div>
-
-    </nav>
-    <main class="result-container">
-
-        <div class="result-header">
-            <h1>Your Laptop Price Estimate</h1>
-        </div>
-
-        <section class="price-card">
-            <p class="price-label">Estimated Market Price</p>
-            <h2 id="predicted-price">₦850,000</h2>
-
-        </section>
-
-        <section class="specification-card">
-
-            <div class="specification-heading">
-                <h2>Laptop Specifications</h2>
-             
+            <div class="spec-item">
+                <span>Brand</span>
+                <h3 id="result-brand">-</h3>
             </div>
 
-            <div class="specification-grid">
-
-                <div class="spec-item">
-                    <span>Brand</span>
-                    <h3 id="result-brand">HP</h3>
-                </div>
-
-                <div class="spec-item">
-                    <span>Model</span>
-                    <h3 id="result-model">EliteBook 840 G5</h3>
-                </div>
-
-                <div class="spec-item">
-                    <span>Laptop Type</span>
-                    <h3 id="result-type">Notebook</h3>
-                </div>
-
-                <div class="spec-item">
-                    <span>Processor</span>
-                    <h3 id="result-processor">Intel Core i5</h3>
-                </div>
-
-                <div class="spec-item">
-                    <span>Processor Speed</span>
-                    <h3 id="result-speed">2.4 GHz</h3>
-                </div>
-
-                <div class="spec-item">
-                    <span>Processor Cores</span>
-                    <h3 id="result-cores">4 Cores</h3>
-                </div>
-
-                <div class="spec-item">
-                    <span>RAM</span>
-                    <h3 id="result-ram">16 GB</h3>
-                </div>
-
-                <div class="spec-item">
-                    <span>Storage</span>
-                    <h3 id="result-storage">512 GB SSD</h3>
-                </div>
-
+            <div class="spec-item">
+                <span>Model</span>
+                <h3 id="result-model">-</h3>
             </div>
-        </section>
 
-        <div class="result-buttons">
-            <a href="predict.html" class="predict-btn">Predict Another Laptop</a>
-            <a href="index.html" class="home-btn">Back to Home</a>
+            <div class="spec-item">
+                <span>Laptop Type</span>
+                <h3 id="result-type">-</h3>
+            </div>
+
+            <div class="spec-item">
+                <span>Screen Size</span>
+                <h3 id="result-inches">-</h3>
+            </div>
+
+            <div class="spec-item">
+                <span>Screen Resolution</span>
+                <h3 id="result-resolution">-</h3>
+            </div>
+
+            <div class="spec-item">
+                <span>Processor (CPU)</span>
+                <h3 id="result-processor">-</h3>
+            </div>
+
+            <div class="spec-item">
+                <span>Graphics Card (GPU)</span>
+                <h3 id="result-gpu">-</h3>
+            </div>
+
+            <div class="spec-item">
+                <span>RAM</span>
+                <h3 id="result-ram">-</h3>
+            </div>
+
+            <div class="spec-item">
+                <span>Storage</span>
+                <h3 id="result-storage">-</h3>
+            </div>
+
+            <div class="spec-item">
+                <span>Operating System</span>
+                <h3 id="result-os">-</h3>
+            </div>
+
+            <div class="spec-item">
+                <span>Weight</span>
+                <h3 id="result-weight">-</h3>
+            </div>
+
         </div>
+    </section>
 
-    </main>
+    <div class="result-buttons">
+        <a href="predict.html" class="predict-btn">Predict Another Laptop</a>
+        <a href="index.html" class="home-btn">Back to Home</a>
+    </div>
 
-    <footer>
-        <p>© 2026 NAME | Machine Learning Laptop Price Estimator</p>
-        <p style="margin-top: 8px;">
-            GROUP 4 PROJECT
-        </p>
-    </footer>
+</main>
 
-    <script src="theme.js"></script>
-    <script src="result.js"></script>
+<footer>
+    <p>© 2026 LAPWORTH | Machine Learning Laptop Price Estimator</p>
+    <p style="margin-top: 8px;">
+        GROUP 4 PROJECT
+    </p>
+</footer>
+
+<script src="theme.js"></script>
+<script src="result.js"></script>
 
 </body>
 </html>
