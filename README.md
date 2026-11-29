@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-The Used Laptop Price Estimator is a machine learning project designed to predict the estimated market price of a used laptop based on its specifications and condition.
+The Used Laptop Price Estimator is a machine learning project designed to predict the estimated market price of a used laptop based on specifications represented in the dataset.
 
 The application allows users to enter relevant laptop information through a simple frontend interface. The information is sent to a Python Flask backend, which communicates with a trained machine learning model to generate an estimated price.
 
@@ -152,7 +152,7 @@ cd laptop-price-estimator
 ### Create a virtual environment
 
 ```bash
-python -m venv .venv
+py -3.13 -m venv .venv-ml
 ```
 
 ### Activate the environment
@@ -160,14 +160,17 @@ python -m venv .venv
 Windows PowerShell:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.\.venv-ml\Scripts\Activate.ps1
 ```
 
 ### Install dependencies
 
 ```bash
-pip install -r backend/requirements.txt
+python -m pip install -r backend/requirements.txt
 ```
+
+**Model compatibility:** The saved model at `model/laptop_price_model.pkl` was created with scikit-learn 1.6.1. Use Python 3.13 and the dependencies in `backend/requirements.txt` to run the backend.
+
 
 ### Run the backend
 
@@ -188,13 +191,48 @@ http://127.0.0.1:5000/
 | Endpoint | HTTP Method | Description |
 |---|---|---|
 | `/` | GET | Checks whether the API is running |
+| `/health` | GET | Checks whether the backend is healthy |
 | `/predict` | POST | Receives laptop specifications and returns a price prediction |
 
-The prediction endpoint accepts JSON input. Its final input fields and response format will be determined by the trained model and frontend integration requirements.
+### `POST /predict`
+
+Send a JSON object to `http://127.0.0.1:5000/predict`.
+
+Example request:
+
+```json
+{
+  "Company": "Apple",
+  "Product": "MacBook Pro",
+  "TypeName": "Ultrabook",
+  "Inches": 13.3,
+  "ScreenResolution": "IPS Panel Retina Display 2560x1600",
+  "Cpu": "Intel Core i5 2.3GHz",
+  "Ram": 8,
+  "Memory": "128GB SSD",
+  "Gpu": "Intel Iris Plus Graphics 640",
+  "OpSys": "macOS",
+  "Weight": 1.37
+}
+```
+
+`Inches`, `Ram`, and `Weight` must be positive numbers. The other fields must be non-empty strings. `Product` is required by the current saved model input, although the preprocessing step does not use it.
+
+Example successful response:
+
+```json
+{
+  "status": "success",
+  "estimated_price_ngn": 1925599.6,
+  "currency": "NGN"
+}
+```
+
+Invalid input returns HTTP `400`. An unexpected prediction failure returns HTTP `500`.
 
 ## 9. Project Status
 
-**Current development stage:** Initial project setup and backend development.
+**Current development stage:** Backend prediction API is connected to the trained model; frontend integration and end-to-end checks remain.
 
 Planned milestones:
 
@@ -202,10 +240,10 @@ Planned milestones:
 - [x] Establish initial project directory structure.
 - [x] Set up Python virtual environment.
 - [x] Install initial backend dependencies.
-- [ ] Explore and prepare the dataset.
-- [ ] Train and evaluate the machine learning model.
-- [ ] Develop the Flask prediction API.
-- [ ] Develop the frontend interface.
+- [x] Explore and prepare the dataset.
+- [x] Train and evaluate the machine learning model.
+- [x] Develop the Flask prediction API.
+- [x] Develop the frontend interface.
 - [ ] Integrate the frontend, backend and trained model.
 - [ ] Test and document the complete application.
 
@@ -214,6 +252,8 @@ Planned milestones:
 1. shychristian
 
 2. Kimi1407
+
+3. Typical0WEN
 
 GitHub Repository:
 
