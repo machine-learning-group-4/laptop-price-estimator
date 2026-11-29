@@ -24,7 +24,29 @@ FEATURE_COLUMNS = [
     "Weight",
 ]
 
+NUMERIC_FIELDS = {"Inches", "Ram", "Weight"}
+CATEGORICAL_FIELDS = [
+    "Company",
+    "TypeName",
+    "ScreenResolution",
+    "Cpu",
+    "Memory",
+    "Gpu",
+    "OpSys",
+]
+
 model = joblib.load(MODEL_PATH)
+
+encoder = (
+    model.named_steps["preprocessor"]
+    .named_transformers_["cat"]
+    .named_steps["encoder"]
+)
+
+SUPPORTED_CATEGORIES = {
+    field: tuple(str(value) for value in values)
+    for field, values in zip(CATEGORICAL_FIELDS, encoder.categories_)
+}
 
 
 def predict_price(laptop_data):

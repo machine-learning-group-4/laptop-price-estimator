@@ -192,6 +192,7 @@ http://127.0.0.1:5000/
 |---|---|---|
 | `/` | GET | Checks whether the API is running |
 | `/health` | GET | Checks whether the backend is healthy |
+| `/options` | GET | Returns model-supported dropdown values |
 | `/predict` | POST | Receives laptop specifications and returns a price prediction |
 
 ### `POST /predict`
@@ -216,7 +217,7 @@ Example request:
 }
 ```
 
-`Inches`, `Ram`, and `Weight` must be positive numbers. The other fields must be non-empty strings. `Product` is required by the current saved model input, although the preprocessing step does not use it.
+`Inches`, `Ram`, and `Weight` may be sent as numbers or numeric strings. The backend converts values such as `8GB` to `8` and `1.37kg` to `1.37`. Categorical fields must match values returned by `GET /options`. `Product` remains required by the current saved model input, although preprocessing does not use it.
 
 Example successful response:
 
@@ -232,7 +233,7 @@ Invalid input returns HTTP `400`. An unexpected prediction failure returns HTTP 
 
 ## 9. Project Status
 
-**Current development stage:** Backend prediction API is connected to the trained model; frontend integration and end-to-end checks remain.
+**Current development stage:** The prediction page is wired to the Flask API and trained model. End-to-end verification in a running browser remains.
 
 Planned milestones:
 
@@ -244,7 +245,7 @@ Planned milestones:
 - [x] Train and evaluate the machine learning model.
 - [x] Develop the Flask prediction API.
 - [x] Develop the frontend interface.
-- [ ] Integrate the frontend, backend and trained model.
+- [x] Connect the prediction form to the backend and trained model.
 - [ ] Test and document the complete application.
 
 ## 10. Contributors
