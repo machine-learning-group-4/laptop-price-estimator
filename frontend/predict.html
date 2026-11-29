@@ -47,26 +47,7 @@
                 <div class="input">
                     <label for="company">Laptop Brand</label>
                     <select name="Company" id="company" required>
-                        <option value="">Select Brand</option>
-                        <option>Apple</option>
-                        <option>HP</option>
-                        <option>Acer</option>
-                        <option>Asus</option>
-                        <option>Dell</option>
-                        <option>Lenovo</option>
-                        <option>Chuwi</option>
-                        <option>MSI</option>
-                        <option>Microsoft</option>
-                        <option>Toshiba</option>
-                        <option>Huawei</option>
-       	                <option>Xiaomi</option>
-                        <option>Vero</option>
-                        <option>Razer</option>
-                        <option>Mediacom</option>
-                        <option>Samsung</option>
-                        <option>Google</option>
-                        <option>Fujitsu</option>
-                        <option>LG</option>
+                        <option value="">Loading brands...</option>
                     </select>
                 </div>
 
@@ -93,13 +74,7 @@
                 <div class="input">
                     <label for="typeName">Laptop Type</label>
                     <select name="TypeName" id="typeName" required>
-                        <option value="">Select laptop type</option>
-                        <option>Ultrabook</option>
-                        <option>Notebook</option>
-                        <option>Netbook</option>
-                        <option>Gaming</option>
-                        <option>2 in 1 Convertible</option>
-                        <option>Workstation</option>
+                        <option value="">Loading laptop types...</option>
                     </select>
                 </div>
 
@@ -130,13 +105,9 @@
 
                 <div class="input">
                     <label for="screenResolution">Screen Resolution</label>
-                    <input
-                        type="text"
-                        name="ScreenResolution"
-                        id="screenResolution"
-                        placeholder="e.g. Full HD 1920x1080"
-                        required
-                    >
+                    <select name="ScreenResolution" id="screenResolution" required>
+                        <option value="">Loading resolutions...</option>
+                    </select>
                 </div>
 
             </div>
@@ -150,24 +121,16 @@
 
                 <div class="input">
                     <label for="cpu">Processor (CPU)</label>
-                    <input
-                        type="text"
-                        name="Cpu"
-                        id="cpu"
-                        placeholder="e.g. Intel Core i5 7200U 2.5GHz"
-                        required
-                    >
+                    <select name="Cpu" id="cpu" required>
+                        <option value="">Loading processors...</option>
+                    </select>
                 </div>
 
                 <div class="input">
                     <label for="gpu">Graphics Card (GPU)</label>
-                    <input
-                        type="text"
-                        name="Gpu"
-                        id="gpu"
-                        placeholder="e.g. Intel HD Graphics 620"
-                        required
-                    >
+                    <select name="Gpu" id="gpu" required>
+                        <option value="">Loading graphics cards...</option>
+                    </select>
                 </div>
 
             </div>
@@ -197,13 +160,9 @@
 
                 <div class="input">
                     <label for="memory">Storage Configuration</label>
-                    <input
-                        type="text"
-                        name="Memory"
-                        id="memory"
-                        placeholder="e.g. 256GB SSD, 1TB HDD"
-                        required
-                    >
+                    <select name="Memory" id="memory" required>
+                        <option value="">Loading storage options...</option>
+                    </select>
                 </div>
 
             </div>
@@ -218,16 +177,7 @@
                 <div class="input">
                     <label for="opSys">Operating System</label>
                     <select name="OpSys" id="opSys" required>
-                        <option value="">Select operating system</option>
-                        <option>Windows 10</option>
-                        <option>Windows 10 S</option>
-                        <option>Windows 7</option>
-                        <option>macOS</option>
-                        <option>Mac OS X</option>
-                        <option>Linux</option>
-                        <option>Chrome OS</option>
-                        <option>Android</option>
-                        <option>No OS</option>
+                        <option value="">Loading operating systems...</option>
                     </select>
                 </div>
 
@@ -248,12 +198,17 @@
 
             <!-- SUBMIT BUTTON -->
             <div class="predict-predict">
-                <button type="submit" class="predict-btn">
+                <button type="submit" class="predict-btn" id="estimate-button" disabled>
                     Estimate Price
                 </button>
             </div>
 
         </form>
+
+        <section id="prediction-result" class="prediction-result" aria-live="polite" hidden>
+            <h2 id="prediction-title"></h2>
+            <p id="prediction-message"></p>
+        </section>
 
     </main>
 
@@ -264,6 +219,7 @@
         </p>
     </footer>
 
+    <script src="predict.js" defer></script>
     <script src="theme.js" defer></script>
 
 </body>
