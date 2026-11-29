@@ -1,6 +1,7 @@
 
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, current_app
 from validators import validate_prediction_payload
+from predictor import FEATURE_COLUMNS, predict_price
 
 # Create a Blueprint for our API routes
 api = Blueprint("api", __name__)
@@ -28,7 +29,7 @@ def health():
 @api.route("/predict", methods=["POST"])
 def predict():
     data = request.get_json(silent=True)
-    validated_data, error = validate_prediction_payload(data)
+    validated_data, error = validate_prediction_payload(data, FEATURE_COLUMNS)
 
     if error:
         return jsonify({
@@ -36,9 +37,17 @@ def predict():
             "error": error
         }), 400
 
+    try:
+        predicted_price = predict_price(validated_data)
+    except Exception:
+        current_app.logger.exception("Model prediction failed")
+        return jsonify({
+            "status": "error",
+            "error": "The model could not generate a prediction"
+        }), 500
+
     return jsonify({
         "status": "success",
-        "message": "Data received successfully",
-        "received_data": validated_data,
-        "prediction_status": "not_ready"
+        "estimated_price_ngn": round(predicted_price, 2),
+        "currency": "NGN"
     }), 200
