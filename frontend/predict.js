@@ -1,3 +1,4 @@
+
 const API_BASE_URL = "https://laptop-price-estimator-rqgg.onrender.com";
 
 const optionFields = {
@@ -35,6 +36,7 @@ async function loadOptions() {
         for (const [field, config] of Object.entries(optionFields)) {
             const [elementId, placeholder] = config;
             const select = document.getElementById(elementId);
+
             select.replaceChildren(new Option(placeholder, ""));
 
             for (const value of result.options[field] || []) {
@@ -43,6 +45,7 @@ async function loadOptions() {
         }
 
         estimateButton.disabled = false;
+
     } catch (error) {
         showMessage(
             "Options could not be loaded",
@@ -56,11 +59,11 @@ form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const formData = Object.fromEntries(new FormData(form).entries());
+
     const payload = {
         ...formData,
         Inches: Number(formData.Inches),
         Weight: Number(formData.Weight)
-        // Ram intentionally remains "8GB"; the backend normalises it to 8.
     };
 
     estimateButton.disabled = true;
@@ -75,21 +78,32 @@ form.addEventListener("submit", async (event) => {
             },
             body: JSON.stringify(payload)
         });
+
         const result = await response.json();
 
         if (!response.ok || result.status !== "success") {
-            throw new Error(result.error || "The prediction could not be generated.");
+            throw new Error(
+                result.error || "The prediction could not be generated."
+            );
         }
 
-        const formattedPrice = new Intl.NumberFormat("en-NG", {
-            style: "currency",
+ 
+        const predictionData = {
+            estimatedPrice: result.estimated_price_ngn,
             currency: result.currency || "NGN",
-            maximumFractionDigits: 2
-        }).format(result.estimated_price_ngn);
+            laptop: payload
+        };
 
-        showMessage("Estimated laptop price", formattedPrice);
+        sessionStorage.setItem(
+            "laptopPrediction",
+            JSON.stringify(predictionData)
+        );
+
+        window.location.href = "result.html";
+
     } catch (error) {
         showMessage("Prediction unavailable", error.message, true);
+
     } finally {
         estimateButton.disabled = false;
         estimateButton.textContent = "Estimate Price";
