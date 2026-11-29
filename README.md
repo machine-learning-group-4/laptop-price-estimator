@@ -6,6 +6,10 @@ The Used Laptop Price Estimator is a machine learning project designed to predic
 
 The application allows users to enter relevant laptop information through a simple frontend interface. The information is sent to a Python Flask backend, which communicates with a trained machine learning model to generate an estimated price.
 
+**Live Demo:** [LAPWORTH – Laptop Price Estimator](https://laptop-price-estimator-1-sat6.onrender.com)
+
+Deployed and hosted on Render.
+
 ## 2. Project Objectives
 
 - Develop a machine learning model capable of estimating used laptop prices.
