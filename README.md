@@ -35,32 +35,6 @@ Deployed and hosted on Render.
 | Jupyter Notebook | Data exploration and model experimentation |
 
 ## 4. Project Structure
-
-```text
-laptop-price-estimator/
-│
-├── backend/
-│   ├── app.py
-│   └── requirements.txt
-│
-├── dataset/
-│   └── (Project datasets)
-│
-├── frontend/
-│   └── (Frontend application files)
-│
-├── model/
-│   └── (Trained machine learning model)
-│
-├── notebooks/
-│   └── (Data exploration and model experiments)
-│
-├── .gitignore
-└── README.md
-```
-
-## Possible Structure
-
 ```text
 used-laptop-price-estimator/
 │
