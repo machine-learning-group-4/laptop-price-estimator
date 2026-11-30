@@ -36,34 +36,55 @@ Deployed and hosted on Render.
 
 ## 4. Project Structure
 ```text
-used-laptop-price-estimator/
-│
-├── dataset/
-│   ├── raw_data.csv
-│   └── cleaned_data.csv
-│
-├── notebooks/
-│   ├── data_cleaning.ipynb
-│   ├── eda.ipynb
-│   ├── model_training.ipynb
-│   └── model_evaluation.ipynb
-│
-├── model/
-│   ├── laptop_price_model.pkl
-│   └── preprocessing_pipeline.pkl
-│
+laptop-price-estimator/
 ├── backend/
 │   ├── app.py
-│   ├── predict.py
+│   ├── predictor.py
+│   ├── routes.py
+│   ├── validators.py
 │   └── requirements.txt
-│
+├── dataset/
+│   ├── .gitkeep
+│   ├── data/
+│   │   └── raw/
+│   │       └── laptop_price.csv
+│   └── eda.ipynb
 ├── frontend/
+│   ├── .gitkeep
+│   ├── Images/
+│   │   ├── flower.jpg
+│   │   ├── laptop-removebg-preview.png
+│   │   └── laptop.jpg
+│   ├── about.html
+│   ├── index.css
 │   ├── index.html
-│   ├── style.css
-│   └── script.js
-│
+│   ├── predict.html
+│   ├── predict.js
+│   ├── result.html
+│   ├── result.js
+│   ├── theme.js
+│   └── works.html
+├── images/
+│   ├── categorical_features_vs_price.png
+│   ├── company_distribution_after_grouping.png
+│   ├── correlation_heatmap.png
+│   ├── initial_histograms.png
+│   ├── numerical_features_vs_price.png
+│   ├── price_by_opsys.png
+│   └── price_by_typename.png
+├── model/
+│   ├── .gitkeep
+│   ├── LAPWORTH_Model_Notebook.ipynb
+│   ├── laptop_price.csv
+│   └── laptop_price_model.pkl
+├── notebooks/
+│   ├── .gitkeep
+│   ├── LAPWORTH_Model_Notebook.ipynb
+│   └── laptop_price_prediction.ipynb
+├── .gitignore
+├── .python-version
 ├── README.md
-└── .gitignore
+└── requirements.txt
 ```
 
 The `.venv` virtual environment is maintained locally and excluded from version control.
@@ -83,7 +104,7 @@ The project is being developed by a team of six members.
 | Okuneso Harold Oluwamayowa | Project Documentation |
 
 
-### Backend Development Responsibilities
+## 6. Backend Development Responsibilities
 
 The backend is responsible for:
 
@@ -95,7 +116,7 @@ The backend is responsible for:
 - Returning predicted prices as JSON responses.
 - Handling errors and invalid requests.
 
-## 6. Application Workflow
+## 7. Application Workflow
 
 The application follows this general workflow:
 
@@ -107,7 +128,7 @@ The application follows this general workflow:
 6. The backend returns the prediction to the frontend.
 7. The frontend displays the estimated price to the user.
 
-## 7. Backend Setup
+## 8. Backend Setup
 
 ### Prerequisites
 
@@ -164,7 +185,7 @@ The backend will run locally at:
 http://127.0.0.1:5000/
 ```
 
-## 8. API Endpoints
+## 9. API Endpoints
 
 | Endpoint | HTTP Method | Description |
 |---|---|---|
@@ -209,7 +230,7 @@ Example successful response:
 
 Invalid input returns HTTP `400`. An unexpected prediction failure returns HTTP `500`.
 
-## 9. Project Status
+## 10. Project Status
 
 **Current development stage:** The prediction page is wired to the Flask API and trained model. End-to-end verification in a running browser remains.
 
@@ -226,7 +247,7 @@ Planned milestones:
 - [x] Connect the prediction form to the backend and trained model.
 - [ ] Test and document the complete application.
 
-## 10. Contributors
+## 11. Contributors
 
 1. shychristian
 
