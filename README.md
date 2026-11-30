@@ -245,7 +245,7 @@ Planned milestones:
 - [x] Develop the Flask prediction API.
 - [x] Develop the frontend interface.
 - [x] Connect the prediction form to the backend and trained model.
-- [ ] Test and document the complete application.
+- [x] Test and document the complete application.
 
 ## 11. Contributors
 
